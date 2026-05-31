@@ -32,15 +32,15 @@ A aplicação conta com páginas de login, perfil de usuário e uma interface pe
 
 ```text
 ├── assets/
-│   ├── css/
-│   ├── js/
+│   ├── css/style.css
+│   ├── js/app.js
 │   └── img/
 │
-├── pages/
+├── README.md
 │
 ├── index.html
-├── login.html
-└── perfil.html
+└── detalhe.html
+
 ```
 
 ## 🚀 Como Executar

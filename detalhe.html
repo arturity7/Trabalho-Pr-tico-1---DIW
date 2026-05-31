@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detalhes da Versão — Firefox</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+</head>
+<body>
+
+  <!-- ══════════════════════════════
+       NAVBAR
+  ══════════════════════════════ -->
+  <header>
+    <nav class="navbar navbar-expand-md fixed-top" id="mainNavbar">
+      <div class="container-fluid px-4">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Firefox_logo%2C_2019.svg/120px-Firefox_logo%2C_2019.svg.png"
+               alt="Logo Firefox" class="navbar-logo" />
+          <span class="navbar-site-name">Firefox</span>
+        </a>
+
+        <button class="navbar-toggler border-0" type="button"
+                data-bs-toggle="collapse" data-bs-target="#navLinks"
+                aria-controls="navLinks" aria-expanded="false" aria-label="Menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse justify-content-end" id="navLinks">
+          <ul class="navbar-nav gap-1 py-2 py-md-0">
+            <li class="nav-item"><a class="nav-link" href="index.html#destaque">Destaques</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#versoes">Versões</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#sobre">Sobre</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Conteúdo injetado pelo JS -->
+  <main id="detalheContainer" style="padding-top: 80px; min-height: 100vh;">
+    <!-- carregando... -->
+    <div class="container py-5 text-center">
+      <div class="spinner-border" style="color: var(--accent-orange);" role="status">
+        <span class="visually-hidden">Carregando...</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- ══════════════════════════════
+       FOOTER
+  ══════════════════════════════ -->
+  <footer>
+    <div class="container">
+      <div class="row gy-4 align-items-start">
+        <div class="col-12 col-md-6">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Firefox_logo%2C_2019.svg/120px-Firefox_logo%2C_2019.svg.png"
+                 alt="Firefox" class="footer-logo" />
+            <span class="footer-brand-name">Firefox</span>
+          </div>
+          <p class="footer-desc mb-0">
+            Mozilla Firefox — navegador gratuito e de código aberto.
+          </p>
+        </div>
+        <div class="col-12 col-md-6 d-flex flex-column align-items-md-end">
+          <p class="footer-social-label mb-2">Redes sociais</p>
+          <div class="d-flex gap-2">
+            <a href="https://github.com/mozilla" target="_blank" class="social-link"><i class="bi bi-github"></i></a>
+            <a href="https://twitter.com/firefox" target="_blank" class="social-link"><i class="bi bi-twitter-x"></i></a>
+            <a href="https://www.instagram.com/firefox" target="_blank" class="social-link"><i class="bi bi-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+      <hr class="footer-hr" />
+      <p class="footer-copy text-center mb-0">© 2025 Mozilla Foundation</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/assets/js/app.js"></script>
+  <script>
+    // Pega o ID da query string
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get('id');
+    const versao = getVersaoPorId(id);
+    const container = document.getElementById('detalheContainer');
+
+    if (!versao) {
+      container.innerHTML = `
+        <div class="container py-5 text-center">
+          <i class="bi bi-emoji-frown" style="font-size:3rem; color:var(--text-muted)"></i>
+          <h2 class="mt-3" style="color:var(--text)">Versão não encontrada</h2>
+          <p style="color:var(--text-muted)">O ID informado não existe.</p>
+          <a href="index.html" class="btn-ver-mais mt-2 d-inline-block">← Voltar</a>
+        </div>`;
+    } else {
+      // Muda o título da aba
+      document.title = `${versao.nome} — Firefox`;
+
+      // ── Extensões em cards (entidade secundária) ──
+      let extCards = '';
+      versao.extensoes.forEach(ext => {
+        extCards += `
+          <div class="col-6 col-md-3">
+            <div class="ext-card">
+              <div class="ext-icon">
+                <img src="${ext.imagem}" alt="${ext.nome}" />
+              </div>
+              <p class="ext-nome">${ext.nome}</p>
+              <p class="ext-desc">${ext.descricao}</p>
+            </div>
+          </div>
+        `;
+      });
+
+      // ── Monta o HTML da página ──
+      container.innerHTML = `
+        <div class="container py-4">
+
+          <!-- Botão voltar -->
+          <a href="index.html" class="btn-voltar mb-4 d-inline-flex align-items-center gap-2">
+            <i class="bi bi-arrow-left"></i> Todas as versões
+          </a>
+
+          <!-- ── SEÇÃO 1: Informações Gerais ── -->
+          <section class="detalhe-section mb-5">
+            <h2 class="section-title mb-4">
+              <span class="title-pill">Informações Gerais</span>
+            </h2>
+
+            <div class="detalhe-card">
+              <div class="row g-4 align-items-center">
+
+                <!-- Imagem -->
+                <div class="col-12 col-md-3 text-center">
+                  <div class="detalhe-img-wrap">
+                    <img src="${versao.imagem_principal}" alt="${versao.nome}" class="detalhe-img" />
+                    <div class="detalhe-img-glow" style="background: radial-gradient(circle, ${versao.cor}55, transparent 70%)"></div>
+                  </div>
+                </div>
+
+                <!-- Dados -->
+                <div class="col-12 col-md-9">
+                  <div class="d-flex align-items-center gap-3 mb-3 flex-wrap">
+                    <span class="versao-badge versao-badge-lg" style="background:${versao.cor}22; color:${versao.cor}; border:1px solid ${versao.cor}66">
+                      v${versao.versao}
+                    </span>
+                    ${versao.destaque ? '<span class="badge-destaque">★ Destaque</span>' : ''}
+                  </div>
+
+                  <h1 class="detalhe-titulo">${versao.nome}</h1>
+                  <p class="detalhe-desc">${versao.descricao}</p>
+                  <p class="detalhe-conteudo">${versao.conteudo}</p>
+
+                  <!-- 5 informações obrigatórias do wireframe -->
+                  <div class="row g-3 mt-1">
+                    <div class="col-6 col-md-4">
+                      <div class="info-item">
+                        <i class="bi bi-tag info-icon"></i>
+                        <span class="info-label">Versão</span>
+                        <span class="info-valor">${versao.versao}</span>
+                      </div>
+                    </div>
+                    <div class="col-6 col-md-4">
+                      <div class="info-item">
+                        <i class="bi bi-calendar3 info-icon"></i>
+                        <span class="info-label">Lançamento</span>
+                        <span class="info-valor">${formatarData(versao.lancamento)}</span>
+                      </div>
+                    </div>
+                    <div class="col-6 col-md-4">
+                      <div class="info-item">
+                        <i class="bi bi-geo-alt info-icon"></i>
+                        <span class="info-label">País de origem</span>
+                        <span class="info-valor">${versao.pais}</span>
+                      </div>
+                    </div>
+                    <div class="col-6 col-md-4">
+                      <div class="info-item">
+                        <i class="bi bi-puzzle info-icon"></i>
+                        <span class="info-label">Extensões</span>
+                        <span class="info-valor">${versao.extensoes.length} nesta versão</span>
+                      </div>
+                    </div>
+                    <div class="col-6 col-md-4">
+                      <div class="info-item">
+                        <i class="bi bi-star info-icon"></i>
+                        <span class="info-label">Status</span>
+                        <span class="info-valor">${versao.destaque ? 'Versão em destaque' : 'Versão regular'}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </section>
+
+          <!-- ── SEÇÃO 2: Extensões Associadas ── -->
+          <section class="detalhe-section mb-5">
+            <h2 class="section-title mb-4">
+              <span class="title-pill">Extensões Associadas</span>
+            </h2>
+            <div class="row g-3">
+              ${extCards}
+            </div>
+          </section>
+
+          <!-- Navegação entre versões -->
+          <div class="nav-versoes d-flex justify-content-between align-items-center">
+            <div id="btnAnterior"></div>
+            <a href="index.html" class="btn-voltar d-inline-flex align-items-center gap-2">
+              <i class="bi bi-grid"></i> Ver todas
+            </a>
+            <div id="btnProxima"></div>
+          </div>
+
+        </div>
+      `;
+
+      // Adiciona botões de navegação entre versões
+      const todas = getTodas();
+      const idx = todas.findIndex(v => v.id === versao.id);
+
+      if (idx > 0) {
+        const anterior = todas[idx - 1];
+        document.getElementById('btnAnterior').innerHTML = `
+          <a href="detalhe.html?id=${anterior.id}" class="btn-nav-versao">
+            <i class="bi bi-chevron-left"></i> ${anterior.versao}
+          </a>`;
+      }
+      if (idx < todas.length - 1) {
+        const proxima = todas[idx + 1];
+        document.getElementById('btnProxima').innerHTML = `
+          <a href="detalhe.html?id=${proxima.id}" class="btn-nav-versao">
+            ${proxima.versao} <i class="bi bi-chevron-right"></i>
+          </a>`;
+      }
+    }
+  </script>
+</body>
+</html>
